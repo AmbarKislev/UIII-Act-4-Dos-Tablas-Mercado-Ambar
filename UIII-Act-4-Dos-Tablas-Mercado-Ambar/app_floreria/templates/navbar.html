@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="{% url 'inicio' %}">💐 Sistema Florería</a> {# Enlace al inicio #}
+
+    {# BOTÓN DE HAMBURGUESA PARA MENÚ RESPONSIVE #}
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    {# FIN BOTÓN DE HAMBURGUESA #}
+
+    {# AQUÍ ESTÁ EL MENÚ QUE SE COLAPSA/EXPANDE #}
+    <div class="collapse navbar-collapse" id="navbarNav"> {# <--- LE AGREGUÉ EL ID "navbarNav" #}
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a href="{% url 'inicio' %}" class="nav-link">Inicio</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Pedidos
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="pedidosDropdown">
+            <li><a class="dropdown-item" href="{% url 'agregar_pedido' %}">Agregar Pedido</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_pedido' %}">Ver Pedidos</a></li>
+          </ul>
+        </li>
+
+        <!-- NUEVO MENÚ DESPLEGABLE PARA CLIENTES -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="clientesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Clientes
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="clientesDropdown">
+            <li><a class="dropdown-item" href="{% url 'agregar_cliente' %}">Agregar Cliente</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_clientes' %}">Ver Clientes</a></li>
+          </ul>
+        </li>
+        <!-- FIN DEL NUEVO MENÚ -->
+
+      </ul>
+    </div>
+  </div>
+</nav>

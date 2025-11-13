@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block titulo %}Actualizar Cliente{% endblock %}
+{% block contenido %}
+<h2 class="text-warning">✏️ Actualizar Cliente</h2>
+
+<form method="POST" class="mt-3">
+    {% csrf_token %}
+    <div class="row mb-3">
+        <div class="col">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" value="{{ cliente.nombre }}" class="form-control" required>
+        </div>
+        <div class="col">
+            <label>Apellido:</label>
+            <input type="text" name="apellido" value="{{ cliente.apellido }}" class="form-control" required>
+        </div>
+    </div>
+
+    <input type="text" name="telefono" value="{{ cliente.telefono }}" class="form-control mb-2" placeholder="Teléfono">
+    <input type="email" name="email" value="{{ cliente.email }}" class="form-control mb-2" placeholder="Correo electrónico">
+    <input type="text" name="direccion" value="{{ cliente.direccion }}" class="form-control mb-2" placeholder="Dirección">
+    <input type="text" name="ciudad" value="{{ cliente.ciudad }}" class="form-control mb-2" placeholder="Ciudad">
+    <input type="text" name="codigo_postal" value="{{ cliente.codigo_postal }}" class="form-control mb-3" placeholder="Código Postal">
+
+    <button class="btn btn-success">💾 Guardar Cambios</button>
+    <a href="{% url 'ver_clientes' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
